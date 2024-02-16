@@ -79,7 +79,13 @@ function Work() {
 							<CardCta project={project}/>
 						</div>
 						<div className="work-img-wrapper">
-							<img srcSet={project.img.srcset} src={project.img.src} alt={project.img.alt}/>
+							{ project.cta ? (
+							<a href={project.cta[0].href} target="_blank">
+								<img srcSet={project.img.srcset} src={project.img.src} alt={project.img.alt}/>
+							</a> 
+							):(
+								<img srcSet={project.img.srcset} src={project.img.src} alt={project.img.alt}/>
+							)}
 						</div>
 					</section>
 					</>
