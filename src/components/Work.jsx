@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import CardCta from './CardCta';
-// import WorkCard from './WorkCard';
+import WorkCard from './WorkCard';
 import { global, work } from '../data.json';	
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -14,7 +14,7 @@ function Work() {
 	/* 
 		Create array of refs for the multiple sections I want to access individually
 	*/
-	const revealRefs = useRef([]);
+	/* const revealRefs = useRef([]);
   revealRefs.current = [];
 
 	const addToRefs = (section) => {
@@ -22,14 +22,14 @@ function Work() {
 		if (section && !revealRefs.current.includes(section)) {
 			revealRefs.current.push(section);
 		}
-	}
+	} */
 	/* 
 		Our Hook
 	*/
-	useGSAP((context) => {
+	/* useGSAP((context) => {
 
 		revealRefs.current.forEach((section, index) => {
-			console.log('useGSAP	'+index, section);
+			// console.log('useGSAP	'+index, section);
 
 			let isImgRight = section.classList.contains("img-right"),
 				_elements = [section.querySelector('.work-img-wrapper'), section.querySelector('.work-txt-wrapper')];
@@ -56,7 +56,8 @@ function Work() {
 		});
 
 		// console.log(context);
-	}/* , {scope: revealRefs} */);
+	} */
+	//}/* , {scope: revealRefs} */);
 
 
 	return (
@@ -68,8 +69,8 @@ function Work() {
 				// const props = [project, addToRefs];
 				return(
 					<>
-					{/* <WorkCard project={[project, addToRefs]} key={project.id} /> */}
-					<section className={`work-container ${project.imgDirectionClass}`} ref={addToRefs} key={project.id}>
+					<WorkCard project={project} key={`${project.id}-${index}`} />
+					{/* <section className={`work-container ${project.imgDirectionClass}`} ref={addToRefs} key={project.id}>
 						<div className="work-txt-wrapper">
 							<h3>{project.h3}</h3>
 							<h4>Client: <span>{project.client}</span></h4>
@@ -87,7 +88,7 @@ function Work() {
 								<img srcSet={project.img.srcset} src={project.img.src} alt={project.img.alt}/>
 							)}
 						</div>
-					</section>
+					</section> */}
 					</>
 				);
 			})}
